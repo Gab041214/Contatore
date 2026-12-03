@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Contatore giorni</title>
+<title>Contatore</title>
 <meta name="theme-color" content="#2563eb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,16 +12,19 @@
 body{margin:0;min-height:100dvh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:Canvas;color:CanvasText}
 main{width:min(90vw,360px);text-align:center}
 input{font:inherit;font-size:1.25rem;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #8888}
-#n{font-size:6rem;font-weight:700;color:#3b82f6;margin:24px 0 0;line-height:1}
+label{display:block;margin:12px 0 4px}
+#n{font-size:2rem;font-weight:700;color:#3b82f6;margin:24px 0 0}
 #t{font-size:1.25rem;min-height:3em}
 </style>
 </head>
 <body>
 <main>
-<h1>Contatore giorni</h1>
+<h1>Contatore</h1>
 <label for="d">Scegli una data</label>
 <input type="date" id="d">
-<div aria-live="polite"><p id="n">–</p><p id="t"></p></div>
+<label for="o">Ora (facoltativa)</label>
+<input type="time" id="o">
+<div aria-live="polite"><p id="n">–</p><p id="t"></p><p id="g"></p></div>
 </main>
 <script src="app.js"></script>
 </body>
