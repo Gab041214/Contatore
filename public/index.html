@@ -4,28 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Contatore</title>
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#e8eefc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#18181a" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<style>
-:root{color-scheme:light dark}
-body{margin:0;min-height:100dvh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:Canvas;color:CanvasText}
-main{width:min(90vw,360px);text-align:center}
-input{font:inherit;font-size:1.25rem;width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #8888}
-label{display:block;margin:12px 0 4px}
-#n{font-size:2rem;font-weight:700;color:#3b82f6;margin:24px 0 0}
-#t{font-size:1.25rem;min-height:3em}
-</style>
+<link rel="stylesheet" href="stile.css">
 </head>
 <body>
 <main>
-<h1>Contatore</h1>
-<label for="d">Scegli una data</label>
-<input type="date" id="d">
-<label for="o">Ora (facoltativa)</label>
-<input type="time" id="o">
-<div aria-live="polite"><p id="n">–</p><p id="t"></p><p id="g"></p></div>
+<header><h1>Contatore</h1><button id="nuova" class="vetro tondo" aria-label="Aggiungi una data">+</button></header>
+<div id="ordine" class="segmentato vetro" role="group" aria-label="Ordina">
+<button data-o="vicine">Vicine</button><button data-o="nome">Nome</button><button data-o="manuale">Manuale</button>
+</div>
+<p id="vuoto">Tocca + per aggiungere la prima data.</p>
+<ul id="lista"></ul>
+<div class="azioni"><button id="esporta" class="vetro tasto">Esporta backup</button><button id="importa" class="vetro tasto">Ripristina</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<p id="avviso" role="status"></p>
 </main>
+<dialog id="scheda" aria-labelledby="titolo">
+<form id="modulo" novalidate>
+<h2 id="titolo"></h2>
+<label for="nome">Nome</label><span class="campo vetro"><input id="nome" maxlength="60" autocomplete="off"></span>
+<label for="data">Data</label><span class="campo vetro"><input type="date" id="data"></span>
+<label for="ora">Ora (facoltativa)</label><span class="campo vetro"><input type="time" id="ora"></span>
+<label class="spunta"><input type="checkbox" id="annuale">Si ripete ogni anno</label>
+<p id="errore" role="alert"></p>
+<div class="azioni" style="margin:0"><button type="button" id="annulla" class="vetro tasto">Annulla</button><button class="vetro tasto">Salva</button></div>
+<button type="button" id="elimina" class="vetro tasto">Elimina</button>
+</form>
+</dialog>
+<script src="logica.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
