@@ -1,4 +1,4 @@
-const C='contatore-v11',F=['./','stile.css','logica.js','app.js','manifest.webmanifest','icona4-180.png','icona4-192.png','icona4-512.png'];
+const C='contatore-v12',F=['./','stile.css','logica.js','app.js','manifest.webmanifest','icona4-180.png','icona4-192.png','icona4-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Prima la rete (aggiornamenti subito), la cache serve offline

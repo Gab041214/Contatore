@@ -32,7 +32,15 @@ function descrivi(v,adesso){
   const grande=k===0&&!v.ora?'Oggi!':(futuro?'Tra ':'')+parti+(futuro?'':' fa');
   const quando=x.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})+(v.ora?' alle '+v.ora:'');
   const totale=k===0?'oggi':Math.abs(k)+(Math.abs(k)===1?' giorno':' giorni')+(k>0?' mancanti':' trascorsi');
-  return {x,n,grande:grande[0].toUpperCase()+grande.slice(1),sotto:quando+' · '+totale};
+  const verso=k===0&&!v.ora?'oggi':futuro?'destra':'sinistra';
+  return {x,n,verso,grande:grande[0].toUpperCase()+grande.slice(1),sotto:quando+' · '+totale};
+}
+// freccia a destra: data futura; a sinistra: passata; punto: oggi
+function freccia(verso,colore){
+  const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','verso '+verso);s.setAttribute('aria-hidden','true');s.style.setProperty('--c',colore);
+  p.setAttribute('d',{destra:'M4 12h16M13 5l7 7-7 7',sinistra:'M20 12H4M11 5l-7 7 7 7',oggi:'M12 12h.01'}[verso]);
+  s.append(p);return s;
 }
 function ordinate(adesso){
   const l=voci.map(v=>({v,d:descrivi(v,adesso)}));
@@ -55,7 +63,7 @@ function mostra(){
     b.dataset.k=v.id;
     const testa=crea('span','testa');testa.style.background=colori[v.colore];testa.append(crea('span','nome',v.nome));
     if(v.annuale)testa.append(crea('span','badge',d.n?'↻ '+d.n+'º anniversario':'↻ Ogni anno'));
-    const corpo=crea('span','corpo');corpo.append(crea('span','grande',d.grande),crea('span','sotto',d.sotto));
+    const corpo=crea('span','corpo');corpo.append(crea('span','grande',d.grande),freccia(d.verso,colori[v.colore]),crea('span','sotto',d.sotto));
     b.append(testa,corpo);
     b.onclick=()=>apri(v);s.append(b);
     if(ordine==='manuale'&&l.length>1){

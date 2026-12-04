@@ -50,7 +50,12 @@ ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .apri:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:20px}
 .testa{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 18px;color:#fff}
 .nome{font-weight:700;font-size:1.05rem;min-width:0}
-.corpo{display:flex;flex-direction:column;gap:6px;padding:12px 18px 14px}
+.corpo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:12px 18px 14px}
+.sotto{grid-column:1/-1}
+.verso{width:32px;height:32px;fill:none;stroke:var(--c);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.verso.oggi{stroke-width:12}
+/* nel tema scuro la tinta è schiarita, altrimenti i colori cupi non si vedono */
+@media (prefers-color-scheme:dark){.verso{stroke:color-mix(in srgb,var(--c) 55%,#fff)}}
 .badge,.sotto{font-size:.8rem;color:var(--soft)}
 .badge{white-space:nowrap;color:#fff}
 .grande{font-size:1.4rem;font-weight:700;line-height:1.25}
