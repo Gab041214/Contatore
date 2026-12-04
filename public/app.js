@@ -113,8 +113,17 @@ $('file').onchange=async()=>{
   try{
     const j=JSON.parse(await f.text());
     if(j.app!=='contatore'||!Array.isArray(j.voci)||!j.voci.every(valida))throw 0;
-    if(voci.length&&!confirm('Sostituire le '+voci.length+' date presenti con le '+j.voci.length+' del backup?'))return;
-    voci=j.voci.map(pulisci);avvisa('Backup ripristinato.');salva();mostra();
+    // aggiunge alle date presenti, saltando quelle identiche
+    const chiave=v=>JSON.stringify([v.nome,v.data,v.ora,v.annuale]);
+    const viste=new Set(voci.map(chiave)),usati=new Set(voci.map(v=>v.id));
+    let n=0;
+    for(const v of j.voci.map(pulisci)){
+      if(viste.has(chiave(v)))continue;
+      if(usati.has(v.id))v.id=nuovoId();
+      viste.add(chiave(v));usati.add(v.id);voci.push(v);n++;
+    }
+    salva();mostra();
+    avvisa(n===0?'Nessuna data nuova nel backup.':n===1?'Aggiunta 1 data.':'Aggiunte '+n+' date.');
   }catch{avvisa('Questo file non è un backup valido.')}
 };
 document.addEventListener('visibilitychange',mostra);
