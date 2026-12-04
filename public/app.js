@@ -1,6 +1,13 @@
 const $=id=>document.getElementById(id);
 const nuovoId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const pulisci=v=>({id:String(v.id||nuovoId()),nome:v.nome,data:v.data,ora:v.ora||'',annuale:!!v.annuale});
+const colori={petrolio:'#0B3C45',ciano:'#0E6F7C',arancione:'#A8481A',viola:'#534AB7',verde:'#3B6D11',rosso:'#A32D2D',
+  blu:'#185FA5',rosa:'#993556',ambra:'#854F0B',marrone:'#6B4535',grigio:'#55555C',indaco:'#2D2F6E'};
+for(const [n,c] of Object.entries(colori)){
+  const l=document.createElement('label'),r=document.createElement('input'),s=document.createElement('span');
+  l.className='pallino';l.title=n;r.type='radio';r.name='colore';r.value=n;r.ariaLabel=n;s.style.background=c;
+  l.append(r,s);$('colori').append(l);
+}
+const pulisci=v=>({colore:Object.hasOwn(colori,v.colore)?v.colore:'petrolio',id:String(v.id||nuovoId()),nome:v.nome,data:v.data,ora:v.ora||'',annuale:!!v.annuale});
 let voci=[],ordine='vicine',corrente=null;
 try{
   ordine=localStorage.getItem('ordine')||ordine;
@@ -46,9 +53,10 @@ function mostra(){
   l.forEach(({v,d},i)=>{
     const s=crea('li','scheda vetro'),b=crea('button','apri');
     b.dataset.k=v.id;
-    const testa=crea('span','testa');testa.append(crea('span','nome',v.nome));
+    const testa=crea('span','testa');testa.style.background=colori[v.colore];testa.append(crea('span','nome',v.nome));
     if(v.annuale)testa.append(crea('span','badge',d.n?'↻ '+d.n+'º anniversario':'↻ Ogni anno'));
-    b.append(testa,crea('span','grande',d.grande),crea('span','sotto',d.sotto));
+    const corpo=crea('span','corpo');corpo.append(crea('span','grande',d.grande),crea('span','sotto',d.sotto));
+    b.append(testa,corpo);
     b.onclick=()=>apri(v);s.append(b);
     if(ordine==='manuale'&&l.length>1){
       const f=crea('div','frecce');
@@ -69,6 +77,7 @@ function apri(v){
   corrente=v;
   $('titolo').textContent=v?'Modifica data':'Nuova data';
   $('nome').value=v?.nome||'';$('data').value=v?.data||'';$('ora').value=v?.ora||'';$('annuale').checked=!!v?.annuale;
+  document.querySelector('[name=colore][value='+(v?.colore||'petrolio')+']').checked=true;
   $('elimina').hidden=!v;$('elimina').textContent='Elimina';$('errore').textContent='';
   $('scheda').showModal();
 }
@@ -76,7 +85,7 @@ $('nuova').onclick=()=>apri(null);
 $('annulla').onclick=()=>$('scheda').close();
 $('modulo').onsubmit=e=>{
   e.preventDefault();
-  const v={id:corrente?.id,nome:$('nome').value.trim(),data:$('data').value,ora:$('ora').value.slice(0,5),annuale:$('annuale').checked};
+  const v={id:corrente?.id,nome:$('nome').value.trim(),data:$('data').value,ora:$('ora').value.slice(0,5),annuale:$('annuale').checked,colore:document.querySelector('[name=colore]:checked')?.value};
   if(!v.nome){$('errore').textContent='Scrivi un nome.';return}
   if(!valida(v)){$('errore').textContent='Scegli una data.';return}
   if(corrente)voci[voci.indexOf(corrente)]=pulisci(v);else voci.push(pulisci(v));

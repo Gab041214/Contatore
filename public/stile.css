@@ -45,15 +45,27 @@ header{margin-bottom:16px}
 #ordine button[aria-pressed=true]{background:var(--j-pill);font-weight:700}
 #ordine button[aria-pressed=true]::after{content:"✓"}
 ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
-.scheda{border-radius:24px;display:flex;align-items:center}
-.apri{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;padding:16px 18px;border-radius:24px;overflow-wrap:anywhere}
-.testa{display:flex;justify-content:space-between;gap:8px}
-.nome{font-weight:600}
+.scheda{border-radius:20px;overflow:hidden}
+.apri{width:100%;display:flex;flex-direction:column;text-align:left;background:none;border:0;padding:0;overflow-wrap:anywhere}
+.apri:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:20px}
+.testa{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 18px;color:#fff}
+.nome{font-weight:700;font-size:1.05rem;min-width:0}
+.corpo{display:flex;flex-direction:column;gap:6px;padding:12px 18px 14px}
 .badge,.sotto{font-size:.8rem;color:var(--soft)}
-.badge{white-space:nowrap}
+.badge{white-space:nowrap;color:#fff}
 .grande{font-size:1.4rem;font-weight:700;line-height:1.25}
-.frecce{display:grid;gap:6px;padding-right:12px;padding-block:8px}
+.frecce{display:flex;justify-content:flex-end;gap:8px;padding:0 12px 12px}
 .frecce .tondo{width:40px;height:40px}
+fieldset{border:0;padding:0;margin:14px 0 0;min-width:0}
+legend{padding:0;margin-bottom:6px;font-size:.9rem;color:var(--soft)}
+#colori{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 0;justify-items:center}
+.pallino{position:relative;display:block;width:40px;height:40px;margin:0;cursor:pointer}
+.pallino input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pallino span{position:absolute;inset:2px;display:grid;place-items:center;border-radius:50%;color:#fff;font-weight:700;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.pallino input:checked+span{outline:2px solid var(--ink);outline-offset:1px}
+.pallino input:checked+span::after{content:"✓"}
+.pallino input:focus-visible+span{outline:3px dashed var(--ink);outline-offset:1px}
+dialog{max-height:92dvh;overflow-y:auto}
 .azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .azioni .tasto{flex:1}
 #vuoto,#avviso{text-align:center;color:var(--soft)}
