@@ -83,6 +83,10 @@ label{display:block;margin:10px 0 4px;font-size:.9rem;color:var(--soft)}
 .campo{display:flex;height:48px;border-radius:999px}
 .campo input{flex:1;min-width:0;width:100%;background:transparent;border:0;border-radius:inherit;padding:0 18px;-webkit-appearance:none;appearance:none;text-align:left}
 input::-webkit-date-and-time-value{text-align:left}
+.icona-campo{position:absolute;right:18px;top:50%;width:20px;height:20px;transform:translateY(-50%);pointer-events:none}
+.campo input[type=date],.campo input[type=time]{position:relative;padding-right:48px}
+/* l'icona nativa di Chromium resta cliccabile ma invisibile, sotto la nostra */
+.campo input::-webkit-calendar-picker-indicator{position:absolute;right:16px;width:24px;height:24px;margin:0;padding:0;opacity:0;cursor:pointer}
 .spunta{display:flex;align-items:center;gap:10px;color:var(--ink);margin:16px 0}
 .spunta input{width:22px;height:22px;accent-color:var(--soft)}
 #errore{color:#d93025;min-height:1.2em;margin:0 0 8px}
