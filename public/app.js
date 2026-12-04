@@ -99,6 +99,7 @@ $('impostazioni').onclick=()=>{
 document.addEventListener('click',e=>{if(!e.target.closest('#menu,#impostazioni'))chiudiMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){chiudiMenu();$('impostazioni').focus()}});
 $('esporta').onclick=async()=>{
+  chiudiMenu();
   const nome='contatore-backup.json';
   const file=new File([JSON.stringify({app:'contatore',voci},null,2)],nome,{type:'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
@@ -106,7 +107,7 @@ $('esporta').onclick=async()=>{
   }
   const a=crea('a');a.href=URL.createObjectURL(file);a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-$('importa').onclick=()=>$('file').click();
+$('importa').onclick=()=>{chiudiMenu();avvisa('');$('file').click()};
 $('file').onchange=async()=>{
   const f=$('file').files[0];$('file').value='';if(!f)return;
   try{

@@ -39,7 +39,9 @@ header{margin-bottom:16px}
 @media (prefers-reduced-motion:reduce){.menu{animation:none}}
 #titolo-ordine{margin:6px 14px;font-size:.8rem;color:var(--soft)}
 #ordine{display:grid;gap:2px}
-#ordine button{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;text-align:left}
+.menu hr{border:0;border-top:1px solid var(--j-ring);margin:8px 14px}
+.menu .voce{display:flex;width:100%}
+#ordine button,.menu .voce{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;align-items:center;text-align:left}
 #ordine button[aria-pressed=true]{background:var(--j-pill);font-weight:700}
 #ordine button[aria-pressed=true]::after{content:"✓"}
 ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
