@@ -31,9 +31,17 @@ box-shadow:inset 0 var(--j-lw) 0 0 var(--j-pl),inset 0 1.5px 1.5px -.5px var(--j
 -webkit-mask-image:linear-gradient(180deg,#000 0,#000 6px,transparent 17px,transparent calc(100% - 17px),#000 calc(100% - 6px),#000 100%);mask-image:linear-gradient(180deg,#000 0,#000 6px,transparent 17px,transparent calc(100% - 17px),#000 calc(100% - 6px),#000 100%)}
 .tasto{height:48px;border-radius:999px;padding:0 18px;font-weight:600}
 .tondo{width:48px;height:48px;border-radius:50%;padding:0;font-size:1.4rem}
-.segmentato{display:flex;height:48px;padding:3px;border-radius:999px;margin:8px 0 16px}
-.segmentato button{flex:1;border:0;border-radius:999px;background:transparent;color:var(--j-off);font-weight:500}
-.segmentato button[aria-pressed=true]{background:var(--j-pill);color:var(--ink);font-weight:700}
+header{margin-bottom:16px}
+.comandi{position:relative;display:flex;gap:10px}
+.tondo svg{display:block;margin:auto}
+.menu{position:absolute;top:58px;right:0;z-index:10;width:220px;padding:8px;border-radius:24px;background:var(--j-fill-strong);transform-origin:calc(100% - 82px) top;animation:apri-menu .3s cubic-bezier(.34,1.4,.64,1)}
+@keyframes apri-menu{from{opacity:0;transform:scale(.4)}}
+@media (prefers-reduced-motion:reduce){.menu{animation:none}}
+#titolo-ordine{margin:6px 14px;font-size:.8rem;color:var(--soft)}
+#ordine{display:grid;gap:2px}
+#ordine button{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;text-align:left}
+#ordine button[aria-pressed=true]{background:var(--j-pill);font-weight:700}
+#ordine button[aria-pressed=true]::after{content:"✓"}
 ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .scheda{border-radius:24px;display:flex;align-items:center}
 .apri{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;text-align:left;background:none;border:0;padding:16px 18px;border-radius:24px;overflow-wrap:anywhere}

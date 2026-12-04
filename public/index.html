@@ -12,10 +12,18 @@
 </head>
 <body>
 <main>
-<header><h1>Contatore</h1><button id="nuova" class="vetro tondo" aria-label="Aggiungi una data">+</button></header>
-<div id="ordine" class="segmentato vetro" role="group" aria-label="Ordina">
+<header><h1>Contatore</h1>
+<div class="comandi">
+<button id="impostazioni" class="vetro tondo" aria-label="Impostazioni" aria-expanded="false" aria-controls="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button>
+<button id="nuova" class="vetro tondo" aria-label="Aggiungi una data">+</button>
+<div id="menu" class="vetro menu" hidden>
+<p id="titolo-ordine">Ordina per</p>
+<div id="ordine" role="group" aria-labelledby="titolo-ordine">
 <button data-o="vicine">Vicine</button><button data-o="nome">Nome</button><button data-o="manuale">Manuale</button>
 </div>
+</div>
+</div>
+</header>
 <p id="vuoto">Tocca + per aggiungere la prima data.</p>
 <ul id="lista"></ul>
 <div class="azioni"><button id="esporta" class="vetro tasto">Esporta backup</button><button id="importa" class="vetro tasto">Ripristina</button></div>

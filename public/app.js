@@ -89,8 +89,15 @@ $('elimina').onclick=()=>{ // due tocchi per confermare
 for(const b of $('ordine').children)b.onclick=()=>{
   // passando a "manuale" si parte dall'ordine visibile
   if(b.dataset.o==='manuale'&&ordine!=='manuale')voci=ordinate(new Date()).map(e=>e.v);
-  ordine=b.dataset.o;salva();mostra();
+  ordine=b.dataset.o;salva();mostra();chiudiMenu();$('impostazioni').focus();
 };
+function chiudiMenu(){$('menu').hidden=true;$('impostazioni').ariaExpanded='false'}
+$('impostazioni').onclick=()=>{
+  if(!$('menu').hidden)return chiudiMenu();
+  $('menu').hidden=false;$('impostazioni').ariaExpanded='true';
+};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#impostazioni'))chiudiMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){chiudiMenu();$('impostazioni').focus()}});
 $('esporta').onclick=async()=>{
   const nome='contatore-backup.json';
   const file=new File([JSON.stringify({app:'contatore',voci},null,2)],nome,{type:'application/json'});
