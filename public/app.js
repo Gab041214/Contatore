@@ -27,11 +27,13 @@ function crea(tag,classe,testo){const e=document.createElement(tag);if(classe)e.
 const nomi=[['anno','anni'],['mese','mesi'],['giorno','giorni'],['ora','ore']];
 function descrivi(v,adesso){
   const {x,n}=bersaglio(v,adesso),k=giorniTra(adesso,x);
-  const parti=differenza(adesso,x).map((q,i)=>q?q+' '+nomi[i][q===1?0:1]:'').filter(Boolean).join(', ')||'meno di un\'ora';
-  const futuro=x>adesso;
+  // senza orario si contano solo giorni di calendario: si parte dalla mezzanotte di oggi
+  const da=v.ora?adesso:new Date(adesso.getFullYear(),adesso.getMonth(),adesso.getDate());
+  const parti=differenza(da,x).slice(0,v.ora?4:3).map((q,i)=>q?q+' '+nomi[i][q===1?0:1]:'').filter(Boolean).join(', ')||'meno di un\'ora';
+  const futuro=x>da;
   const grande=k===0&&!v.ora?'Oggi!':(futuro?'Tra ':'')+parti+(futuro?'':' fa');
   const quando=x.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})+(v.ora?' alle '+v.ora:'');
-  const totale=k===0?'oggi':Math.abs(k)+(Math.abs(k)===1?' giorno':' giorni')+(k>0?' mancanti':' trascorsi');
+  const totale=k===0?'oggi':Math.abs(k)+(Math.abs(k)===1?(k>0?' giorno mancante':' giorno trascorso'):(k>0?' giorni mancanti':' giorni trascorsi'));
   const verso=k===0&&!v.ora?'oggi':futuro?'destra':'sinistra';
   return {x,n,verso,grande:grande[0].toUpperCase()+grande.slice(1),sotto:quando+' · '+totale};
 }
