@@ -89,8 +89,17 @@ function apri(v){
   $('nome').value=v?.nome||'';$('data').value=v?.data||'';$('ora').value=v?.ora||'';$('annuale').checked=!!v?.annuale;
   document.querySelector('[name=colore][value='+(v?.colore||'petrolio')+']').checked=true;
   $('elimina').hidden=!v;$('elimina').textContent='Elimina';$('errore').textContent='';
+  controlla();
   $('scheda').showModal();
 }
+// "Salva" si attiva solo con nome e data validi
+function controlla(){$('conferma').disabled=!($('nome').value.trim()&&valida({nome:'',data:$('data').value}))}
+for(const t of ['input','change'])$('modulo').addEventListener(t,controlla);
+// un tocco fuori dalla finestra la chiude (deve iniziare e finire fuori)
+const fuori=e=>{const r=$('scheda').getBoundingClientRect();return e.target===$('scheda')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+let partito=false;
+$('scheda').addEventListener('pointerdown',e=>partito=fuori(e));
+$('scheda').addEventListener('click',e=>{if(partito&&fuori(e))$('scheda').close();partito=false});
 $('nuova').onclick=()=>apri(null);
 $('annulla').onclick=()=>$('scheda').close();
 $('modulo').onsubmit=e=>{
