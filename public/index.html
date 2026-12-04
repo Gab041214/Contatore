@@ -34,14 +34,14 @@
 </main>
 <dialog id="scheda" aria-labelledby="titolo">
 <form id="modulo" novalidate>
-<h2 id="titolo"></h2>
+<div class="cima"><h2 id="titolo"></h2><button type="button" id="annulla" class="vetro tondo" aria-label="Chiudi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <label for="nome">Nome</label><span class="campo vetro"><input id="nome" maxlength="60" autocomplete="off"></span>
 <label for="data">Data</label><span class="campo vetro"><input type="date" id="data"></span>
 <label for="ora">Ora (facoltativa)</label><span class="campo vetro"><input type="time" id="ora"></span>
 <fieldset><legend>Colore</legend><div id="colori"></div></fieldset>
 <label class="spunta"><input type="checkbox" id="annuale">Si ripete ogni anno</label>
 <p id="errore" role="alert"></p>
-<div class="azioni" style="margin:0"><button type="button" id="annulla" class="vetro tasto">Annulla</button><button id="conferma" class="vetro tasto" disabled>Salva</button></div>
+<div class="azioni" style="margin:0"><button id="conferma" class="vetro tasto" disabled>Salva</button></div>
 <button type="button" id="elimina" class="vetro tasto">Elimina</button>
 </form>
 </dialog>

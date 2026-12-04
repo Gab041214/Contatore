@@ -70,6 +70,9 @@ legend{padding:0;margin-bottom:6px;font-size:.9rem;color:var(--soft)}
 .pallino input:checked+span{outline:2px solid var(--ink);outline-offset:1px}
 .pallino input:checked+span::after{content:"✓"}
 .pallino input:focus-visible+span{outline:3px dashed var(--ink);outline-offset:1px}
+.cima{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.cima h2{margin:0}
+.cima .tondo{width:40px;height:40px;flex:none}
 dialog{max-height:92dvh;overflow-y:auto}
 .azioni{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .azioni .tasto{flex:1}
