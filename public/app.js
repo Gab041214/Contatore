@@ -91,15 +91,16 @@ function apri(v){
   $('elimina').hidden=!v;$('elimina').textContent='Elimina';$('errore').textContent='';
   controlla();
   $('scheda').showModal();
+  $('titolo').focus({preventScroll:true}); // evita il cerchio di selezione sulla X
 }
 // "Salva" si attiva solo con nome e data validi
 function controlla(){$('conferma').disabled=!($('nome').value.trim()&&valida({nome:'',data:$('data').value}))}
 for(const t of ['input','change'])$('modulo').addEventListener(t,controlla);
-// un tocco fuori dalla finestra la chiude (deve iniziare e finire fuori)
-const fuori=e=>{const r=$('scheda').getBoundingClientRect();return e.target===$('scheda')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+// la finestra occupa tutto lo schermo: un tocco fuori dal pannello arriva al dialog
+// (su iPhone i tocchi sullo sfondo nativo ::backdrop non sono affidabili)
 let partito=false;
-$('scheda').addEventListener('pointerdown',e=>partito=fuori(e));
-$('scheda').addEventListener('click',e=>{if(partito&&fuori(e))$('scheda').close();partito=false});
+$('scheda').addEventListener('pointerdown',e=>partito=e.target===$('scheda'));
+$('scheda').addEventListener('click',e=>{if(partito&&e.target===$('scheda'))$('scheda').close();partito=false});
 $('nuova').onclick=()=>apri(null);
 $('annulla').onclick=()=>$('scheda').close();
 $('modulo').onsubmit=e=>{
@@ -124,7 +125,7 @@ $('impostazioni').onclick=()=>{
   if(!$('menu').hidden)return chiudiMenu();
   $('menu').hidden=false;$('impostazioni').ariaExpanded='true';
 };
-document.addEventListener('click',e=>{if(!e.target.closest('#menu,#impostazioni'))chiudiMenu()});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,#impostazioni'))chiudiMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){chiudiMenu();$('impostazioni').focus()}});
 $('esporta').onclick=async()=>{
   chiudiMenu();
