@@ -41,7 +41,7 @@ async function sincronizza(collega=false){
 function aggiornaSync(){
   const c=leggiCodice();
   $('sync-senza').hidden=!!c;$('sync-con').hidden=!c;
-  $('sync-mostra').textContent=c;$('sync-errore').textContent='';
+  $('sync-mostra').textContent=c;$('feed-box').hidden=true;$('sync-errore').textContent='';
   $('sync-scollega').textContent='Scollega questo dispositivo';
 }
 $('apri-sync').onclick=()=>{chiudiMenu();aggiornaSync();$('sync').showModal();$('titolo-sync').focus({preventScroll:true});if(leggiCodice())sincronizza()};
@@ -63,6 +63,21 @@ $('sync-collega').onclick=async()=>{
     return;
   }
   $('sync-codice').value='';aggiornaSync();
+};
+async function feed(nuovo){
+  const codice=pulito(leggiCodice());
+  try{
+    const r=await fetch('/api/feed'+(nuovo?'?nuovo=1':''),{method:'POST',headers:{'Authorization':'Bearer '+codice}});
+    if(r.status===404){await sincronizza();return feed(nuovo)}
+    if(!r.ok)throw 0;
+    $('feed-url').textContent=location.origin+'/api/feed/'+(await r.json()).id;
+    $('feed-box').hidden=false;$('feed-nuovo').textContent='Genera un nuovo indirizzo';$('sync-errore').textContent='';
+  }catch{$('sync-errore').textContent='Non riesco a creare l\'indirizzo: controlla la connessione.'}
+}
+$('feed-crea').onclick=()=>feed(false);
+$('feed-nuovo').onclick=()=>{
+  if($('feed-nuovo').textContent==='Genera un nuovo indirizzo'){$('feed-nuovo').textContent='Conferma: il vecchio smette di funzionare';return}
+  feed(true);
 };
 $('sync-ora').onclick=()=>{stato('Sincronizzazione in corso…');sincronizza()};
 $('sync-scollega').onclick=()=>{ // due tocchi per confermare; le date restano su questo dispositivo

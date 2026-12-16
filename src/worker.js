@@ -3,7 +3,10 @@
 // salvati (per ogni data vince la modifica più recente) e restituisce l'elenco unito.
 // Il codice non viene salvato: la chiave del database è il suo hash.
 const MAX_VOCI = 500, MAX_BYTE = 200000, TENUTA = 90 * 864e5;
-const CODICE = /^[A-Z2-7]{25}$/;
+const CODICE = /^[A-Z2-7]{25}$/, FEED = /^[A-Z2-7]{32}$/;
+const A32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+const casuale = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => A32[b % 32]).join("");
+const chiaveFeed = async id => "f:" + hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("contatore-feed:" + id)));
 
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 const chiave = async codice => "u:" + hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("contatore:" + codice)));
@@ -42,18 +45,40 @@ export function unisci(arrivo, salvato, adesso = Date.now()) {
 export default {
   async fetch(richiesta, env) {
     const url = new URL(richiesta.url);
-    if (url.pathname !== "/api/sync") return risposta({ errore: "Non trovato" }, 404);
+    // sola lettura: GET /api/feed/<identificativo> restituisce le date senza id interni né modifiche
+    if (url.pathname.startsWith("/api/feed/")) {
+      if (richiesta.method !== "GET") return risposta({ errore: "Metodo non consentito" }, 405);
+      const id = url.pathname.slice(10).toUpperCase();
+      if (!FEED.test(id)) return risposta({ errore: "Non trovato" }, 404);
+      const k = await env.DATI.get(await chiaveFeed(id)), dati = k && await env.DATI.get(k, "json");
+      if (!dati) return risposta({ errore: "Non trovato" }, 404);
+      return risposta({ voci: dati.voci.map(({ nome, data, ora, annuale, colore }) => ({ nome, data, ora, annuale, colore })) });
+    }
+    if (url.pathname !== "/api/sync" && url.pathname !== "/api/feed") return risposta({ errore: "Non trovato" }, 404);
     if (richiesta.method !== "POST") return risposta({ errore: "Metodo non consentito" }, 405);
     const codice = (richiesta.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").replace(/[-\s]/g, "").toUpperCase();
     if (!CODICE.test(codice)) return risposta({ errore: "Codice non valido" }, 401);
-    const testo = await richiesta.text();
-    if (testo.length > MAX_BYTE) return risposta({ errore: "Troppi dati" }, 413);
-    let corpo;
-    try { corpo = JSON.parse(testo); } catch { return risposta({ errore: "Richiesta non valida" }, 400); }
+    let corpo = {};
+    if (url.pathname === "/api/sync") {
+      const testo = await richiesta.text();
+      if (testo.length > MAX_BYTE) return risposta({ errore: "Troppi dati" }, 413);
+      try { corpo = JSON.parse(testo); } catch { return risposta({ errore: "Richiesta non valida" }, 400); }
+    }
     const k = await chiave(codice), salvato = await env.DATI.get(k, "json");
+    if (url.pathname === "/api/feed") { // crea (o con ?nuovo=1 sostituisce) l'indirizzo di sola lettura
+      if (!salvato) return risposta({ errore: "Codice non trovato" }, 404);
+      let id = salvato.feed;
+      if (!FEED.test(id || "") || url.searchParams.has("nuovo")) {
+        if (id) await env.DATI.delete(await chiaveFeed(id));
+        id = casuale(32);
+        await env.DATI.put(await chiaveFeed(id), k);
+        await env.DATI.put(k, JSON.stringify({ ...salvato, feed: id }));
+      }
+      return risposta({ id });
+    }
     if (!salvato && url.searchParams.has("collega")) return risposta({ errore: "Codice non trovato" }, 404);
     const unito = unisci(corpo, salvato || { voci: [], canc: [] });
-    await env.DATI.put(k, JSON.stringify(unito));
+    await env.DATI.put(k, JSON.stringify(salvato?.feed ? { ...unito, feed: salvato.feed } : unito));
     return risposta(unito);
   },
 };
