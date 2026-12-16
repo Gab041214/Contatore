@@ -7,10 +7,11 @@ for(const [n,c] of Object.entries(colori)){
   l.className='pallino';l.title=n;r.type='radio';r.name='colore';r.value=n;r.ariaLabel=n;s.style.background=c;
   l.append(r,s);$('colori').append(l);
 }
-const pulisci=v=>({colore:Object.hasOwn(colori,v.colore)?v.colore:'petrolio',id:String(v.id||nuovoId()),nome:v.nome,data:v.data,ora:v.ora||'',annuale:!!v.annuale});
-let voci=[],ordine='vicine',corrente=null;
+const pulisci=v=>({colore:Object.hasOwn(colori,v.colore)?v.colore:'petrolio',id:String(v.id||nuovoId()),nome:v.nome,data:v.data,ora:v.ora||'',annuale:!!v.annuale,mod:Number.isFinite(v.mod)?v.mod:0});
+let voci=[],canc=[],versione=0,ordine='vicine',corrente=null;
 try{
   ordine=localStorage.getItem('ordine')||ordine;
+  canc=JSON.parse(localStorage.getItem('canc')||'[]').filter(c=>c&&typeof c.id==='string'&&Number.isFinite(c.mod));
   const s=localStorage.getItem('voci');
   if(s)voci=JSON.parse(s).filter(valida).map(pulisci);
   else{ // recupera la data salvata dalla prima versione
@@ -19,8 +20,10 @@ try{
   }
 }catch{}
 function salva(){
-  try{localStorage.setItem('voci',JSON.stringify(voci));localStorage.setItem('ordine',ordine)}
+  versione++;
+  try{localStorage.setItem('voci',JSON.stringify(voci));localStorage.setItem('canc',JSON.stringify(canc));localStorage.setItem('ordine',ordine)}
   catch{avvisa('Impossibile salvare su questo dispositivo.')}
+  window.programmaSync?.();
 }
 function avvisa(m){$('avviso').textContent=m}
 function crea(tag,classe,testo){const e=document.createElement(tag);if(classe)e.className=classe;if(testo!=null)e.textContent=testo;return e}
@@ -99,8 +102,10 @@ for(const t of ['input','change'])$('modulo').addEventListener(t,controlla);
 // la finestra occupa tutto lo schermo: un tocco fuori dal pannello arriva al dialog
 // (su iPhone i tocchi sullo sfondo nativo ::backdrop non sono affidabili)
 let partito=false;
-$('scheda').addEventListener('pointerdown',e=>partito=e.target===$('scheda'));
-$('scheda').addEventListener('click',e=>{if(partito&&e.target===$('scheda'))$('scheda').close();partito=false});
+for(const d of document.querySelectorAll('dialog')){
+  d.addEventListener('pointerdown',e=>partito=e.target===d);
+  d.addEventListener('click',e=>{if(partito&&e.target===d)d.close();partito=false});
+}
 $('nuova').onclick=()=>apri(null);
 $('annulla').onclick=()=>$('scheda').close();
 $('modulo').onsubmit=e=>{
@@ -108,12 +113,13 @@ $('modulo').onsubmit=e=>{
   const v={id:corrente?.id,nome:$('nome').value.trim(),data:$('data').value,ora:$('ora').value.slice(0,5),annuale:$('annuale').checked,colore:document.querySelector('[name=colore]:checked')?.value};
   if(!v.nome){$('errore').textContent='Scrivi un nome.';return}
   if(!valida(v)){$('errore').textContent='Scegli una data.';return}
-  if(corrente)voci[voci.indexOf(corrente)]=pulisci(v);else voci.push(pulisci(v));
+  const nuova=pulisci({...v,mod:Date.now()}),i=voci.findIndex(x=>x.id===corrente?.id);
+  if(i>=0)voci[i]=nuova;else voci.push(nuova);
   salva();$('scheda').close();mostra();
 };
 $('elimina').onclick=()=>{ // due tocchi per confermare
   if($('elimina').textContent==='Elimina'){$('elimina').textContent='Conferma eliminazione';return}
-  voci=voci.filter(v=>v!==corrente);salva();$('scheda').close();mostra();
+  voci=voci.filter(v=>v.id!==corrente.id);canc.push({id:corrente.id,mod:Date.now()});salva();$('scheda').close();mostra();
 };
 for(const b of $('ordine').children)b.onclick=()=>{
   // passando a "manuale" si parte dall'ordine visibile
@@ -146,7 +152,7 @@ $('file').onchange=async()=>{
     const chiave=v=>JSON.stringify([v.nome,v.data,v.ora,v.annuale]);
     const viste=new Set(voci.map(chiave)),usati=new Set(voci.map(v=>v.id));
     let n=0;
-    for(const v of j.voci.map(pulisci)){
+    for(const v of j.voci.map(x=>pulisci({...x,mod:Date.now()}))){
       if(viste.has(chiave(v)))continue;
       if(usati.has(v.id))v.id=nuovoId();
       viste.add(chiave(v));usati.add(v.id);voci.push(v);n++;

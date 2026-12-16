@@ -22,6 +22,7 @@
 <button data-o="vicine">Vicine</button><button data-o="nome">Nome</button><button data-o="manuale">Manuale</button>
 </div>
 <hr>
+<button id="apri-sync" class="voce">Sincronizzazione</button>
 <button id="esporta" class="voce">Esporta backup</button>
 <button id="importa" class="voce">Importa backup</button>
 </div>
@@ -45,7 +46,28 @@
 <button type="button" id="elimina" class="vetro tasto">Elimina</button>
 </form>
 </dialog>
+<dialog id="sync" aria-labelledby="titolo-sync">
+<div class="pannello">
+<div class="cima"><h2 id="titolo-sync" tabindex="-1">Sincronizzazione</h2><button type="button" id="chiudi-sync" class="vetro tondo" aria-label="Chiudi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div id="sync-senza">
+<p class="nota">Salva le tue date online per averle su più dispositivi. Chi conosce il codice può leggerle e modificarle.</p>
+<button type="button" id="sync-crea" class="vetro tasto">Crea un codice</button>
+<label for="sync-codice">Ho già un codice</label>
+<span class="campo vetro"><input id="sync-codice" maxlength="40" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false"></span>
+<button type="button" id="sync-collega" class="vetro tasto">Collega</button>
+</div>
+<div id="sync-con" hidden>
+<p class="nota">Il tuo codice. Non condividerlo: per collegare un altro dispositivo scrivilo lì.</p>
+<p id="sync-mostra" class="codice"></p>
+<p id="stato-sync" class="nota" role="status"></p>
+<button type="button" id="sync-ora" class="vetro tasto">Sincronizza ora</button>
+<button type="button" id="sync-scollega" class="vetro tasto">Scollega questo dispositivo</button>
+</div>
+<p id="sync-errore" role="alert"></p>
+</div>
+</dialog>
 <script src="logica.js"></script>
 <script src="app.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>

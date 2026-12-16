@@ -95,3 +95,9 @@ input::-webkit-date-and-time-value{text-align:left}
 #errore{color:#d93025;min-height:1.2em;margin:0 0 8px}
 #elimina{color:#d93025;width:100%;margin-top:10px}
 @media (prefers-color-scheme:dark){#errore,#elimina{color:#ff8a80}}
+#sync .tasto{width:100%;margin-top:10px}
+#sync label{margin-top:18px}
+.nota{color:var(--soft);font-size:.9rem;margin:8px 0}
+.codice{font:600 1.15rem ui-monospace,Menlo,monospace;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;margin:10px 0}
+#sync-errore{color:#d93025;min-height:1.2em;margin:10px 0 0}
+@media (prefers-color-scheme:dark){#sync-errore{color:#ff8a80}}
